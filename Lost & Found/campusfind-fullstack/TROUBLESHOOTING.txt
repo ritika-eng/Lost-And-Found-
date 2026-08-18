@@ -1,0 +1,111 @@
+╔══════════════════════════════════════════════════════════════╗
+║         TROUBLESHOOTING - Login Page Not Showing             ║
+╚══════════════════════════════════════════════════════════════╝
+
+STEP 1: Verify you extracted the ZIP file
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+You should have a folder called "campusfind-fullstack" with these files:
+  ✓ app.py
+  ✓ requirements.txt
+  ✓ templates/index.html
+  ✓ static/css/style.css
+  ✓ static/js/app.js
+  ✓ manage_users.py
+  ✓ SETUP_GUIDE.txt
+
+STEP 2: Check Flask is installed
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Open terminal in the campusfind-fullstack folder and run:
+
+  python check_setup.py
+
+This will tell you if Flask is installed correctly.
+
+If Flask is NOT installed, run:
+  pip install flask pyjwt werkzeug
+
+(Try pip3 if pip doesn't work)
+
+STEP 3: Test if server starts
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+First, try the simple test server:
+
+  python test_server.py
+
+Open browser: http://localhost:5000
+
+Do you see "✅ Flask is working!" ?
+  - YES → Flask is working, go to Step 4
+  - NO → See "Common Errors" section below
+
+STEP 4: Run the main app
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Stop the test server (Ctrl+C) and run:
+
+  python app.py
+
+You should see:
+  ✅ Database initialized.
+  🚀 CampusFind running at: http://localhost:5000
+
+Open browser: http://localhost:5000
+
+WHAT SHOULD YOU SEE:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+A white login form with:
+  - "CampusFind" logo at top
+  - "Welcome back" heading
+  - Email input field
+  - Password input field
+  - "Sign In" button
+  - "Register" link at bottom
+
+COMMON ERRORS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ERROR: "No module named 'flask'"
+FIX: Run: pip install flask pyjwt werkzeug
+
+ERROR: "Address already in use" / "Port 5000 is in use"
+FIX: Either:
+  - Close other apps using port 5000, OR
+  - Edit app.py, change last line to: app.run(debug=True, port=5001)
+    Then visit: http://localhost:5001
+
+ERROR: Blank white page in browser
+FIX: 
+  1. Check browser console (F12) for errors
+  2. Check terminal for error messages
+  3. Make sure templates/index.html exists
+
+ERROR: "Cannot GET /"
+FIX: Make sure you're running app.py, not test_server.py
+
+ERROR: Browser shows code/text instead of a page
+FIX: Check that you have the /templates/ and /static/ folders
+
+STEP 5: Still not working?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Take a screenshot of:
+  1. The terminal output when you run "python app.py"
+  2. What you see in the browser at http://localhost:5000
+  3. Any error messages
+
+QUICK TEST COMMANDS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Run these one by one:
+
+1. python --version
+   (Should show Python 3.8 or higher)
+
+2. pip --version
+   (Should show pip version)
+
+3. python check_setup.py
+   (All checkmarks should be green ✅)
+
+4. python test_server.py
+   (Should see test page at http://localhost:5000)
+
+5. python app.py
+   (Should see login page at http://localhost:5000)

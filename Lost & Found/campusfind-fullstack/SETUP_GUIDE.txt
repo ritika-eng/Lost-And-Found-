@@ -1,0 +1,100 @@
+╔══════════════════════════════════════════════════════════════╗
+║         CampusFind — Full Stack Setup Guide                  ║
+║         Flask + SQLite Backend  |  HTML/CSS/JS Frontend      ║
+╚══════════════════════════════════════════════════════════════╝
+
+PROJECT STRUCTURE:
+  campusfind-fullstack/
+  ├── app.py                 ← Backend (Flask server + REST API)
+  ├── requirements.txt       ← Python dependencies
+  ├── campusfind.db          ← SQLite database (auto-created)
+  ├── templates/
+  │   └── index.html         ← Frontend HTML
+  └── static/
+      ├── css/style.css      ← Frontend CSS
+      └── js/app.js          ← Frontend JavaScript
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 1: Check Python is installed
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Open Terminal (Mac/Linux) or Command Prompt (Windows)
+Type:  python --version   OR   python3 --version
+You need Python 3.8 or higher.
+
+If not installed: https://www.python.org/downloads/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 2: Install Flask (one-time setup)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+In terminal, go to the project folder:
+  cd campusfind-fullstack
+
+Then run:
+  pip install flask pyjwt werkzeug
+
+(If pip doesn't work, try: pip3 install flask pyjwt werkzeug)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 3: Run the server
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Still in the campusfind-fullstack folder, run:
+  python app.py
+
+You should see:
+  ✅ Database initialized.
+  🚀 CampusFind running at: http://localhost:5000
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 4: Open in browser
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Open Chrome and go to:   http://localhost:5000
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+LOGIN CREDENTIALS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Student Login:   riya@campus.edu     / student123
+Admin Login:     admin@campus.edu    / admin123
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+DEMO SCRIPT FOR TEACHER:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. Login as student → see dashboard with real DB stats
+2. Click any item card → modal with Claim button
+3. Click Claim → notification sent to reporter (real DB!)
+4. Go to Report Item → submit a new item → appears live
+5. Go to My Items → see only your reported items (from DB)
+6. Go to Alerts → see real notifications from DB
+7. Logout → Login as admin@campus.edu / admin123
+8. Storage Desk → Mark Found / Mark Claimed (updates DB live)
+9. Manage Users → see all registered users from DB
+10. Register a new account → it actually saves to SQLite!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+REST API ENDPOINTS (show your teacher):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+POST   /api/register          Register new user
+POST   /api/login             Login, returns JWT token
+GET    /api/me                Get current user profile
+GET    /api/items             Get all items (filter by status/category/search)
+POST   /api/items             Create new item (auth required)
+GET    /api/items/:id         Get single item
+PUT    /api/items/:id         Update item (auth required)
+DELETE /api/items/:id         Delete item (auth required)
+GET    /api/my-items          Get my items (auth required)
+POST   /api/claims            Claim an item (auth required)
+GET    /api/alerts            Get my alerts (auth required)
+PUT    /api/alerts/:id/read   Mark alert as read
+PUT    /api/alerts/read-all   Mark all alerts as read
+GET    /api/stats             Dashboard stats
+PUT    /api/admin/items/:id/status  Update status (admin only)
+GET    /api/admin/users       List all users (admin only)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TECH STACK (tell your teacher):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Backend:   Python + Flask (REST API framework)
+Database:  SQLite (built into Python, no setup needed)
+Auth:      JWT (JSON Web Tokens) for secure login
+Frontend:  HTML5 + CSS3 + Vanilla JavaScript
+API:       RESTful API with 15+ endpoints
+Security:  Password hashing (SHA-256), JWT auth, role-based access

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CampusFind — Lost & Found Portal</title>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     AUTH SCREENS (shown when not logged in)
+══════════════════════════════════════ -->
+<div id="auth-screen">
+  <div class="auth-container">
+    <div class="auth-logo">
+      <div class="auth-logo-icon">🔍</div>
+      <div class="auth-logo-text">CampusFind</div>
+      <div class="auth-logo-sub">Campus Lost & Found Portal</div>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div id="login-form" class="auth-card">
+      <h2>Welcome back</h2>
+      <p class="form-sub">Sign in to your account</p>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="login-email" placeholder="you@campus.edu" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="login-password" placeholder="••••••••" />
+      </div>
+      <div id="login-error" class="error-msg" style="display:none;"></div>
+      <button class="btn-primary full-btn" onclick="login()">Sign In</button>
+      <p class="auth-switch">Don't have an account? <a onclick="showRegister()">Register</a></p>
+      <div class="demo-creds">
+        <b>Demo accounts:</b><br>
+        Student: riya@campus.edu / student123<br>
+        Admin: admin@campus.edu / admin123
+      </div>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div id="register-form" class="auth-card" style="display:none;">
+      <h2>Create account</h2>
+      <p class="form-sub">Join the campus portal</p>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="reg-name" placeholder="Your full name" />
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="reg-email" placeholder="you@campus.edu" />
+      </div>
+      <div class="form-group">
+        <label>Department</label>
+        <input type="text" id="reg-dept" placeholder="e.g. Computer Science" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="reg-password" placeholder="Min 6 characters" />
+      </div>
+      <div id="reg-error" class="error-msg" style="display:none;"></div>
+      <button class="btn-primary full-btn" onclick="register()">Create Account</button>
+      <p class="auth-switch">Already have an account? <a onclick="showLogin()">Sign in</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     MAIN APP (shown after login)
+══════════════════════════════════════ -->
+<div id="app-screen" style="display:none;">
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo-icon">🔍</div>
+        <div>
+          <div class="logo-title">CampusFind</div>
+          <div class="logo-sub">Lost & Found Portal</div>
+        </div>
+      </div>
+      <nav>
+        <div class="nav-section">Overview</div>
+        <a class="nav-item active" onclick="showPage('dashboard')">🏠 Dashboard</a>
+        <a class="nav-item" onclick="showPage('browse')">🔎 Browse Items</a>
+        <a class="nav-item" onclick="showPage('report')">📋 Report Item</a>
+        <div class="nav-section">My Activity</div>
+        <a class="nav-item" onclick="showPage('my-items')">📦 My Items</a>
+        <a class="nav-item" onclick="showPage('alerts')">🔔 Alerts <span class="badge" id="alert-count"></span></a>
+        <div class="nav-section admin-only" style="display:none;">Admin</div>
+        <a class="nav-item admin-only" style="display:none;" onclick="showPage('admin')">🏛️ Storage Desk</a>
+        <a class="nav-item admin-only" style="display:none;" onclick="showPage('users')">👥 Manage Users</a>
+      </nav>
+      <div class="user-bar">
+        <div class="avatar" id="user-avatar">??</div>
+        <div>
+          <div class="user-name" id="user-name">Loading…</div>
+          <div class="user-role" id="user-role">Student</div>
+        </div>
+        <button class="logout-btn" onclick="logout()" title="Logout">⏏</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+      <div class="topbar">
+        <h1 class="page-title" id="page-title">Dashboard</h1>
+        <div class="topbar-right">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="search-input" placeholder="Search items…" oninput="handleSearch()" />
+          </div>
+          <button class="btn-primary" onclick="showPage('report')">+ Report Item</button>
+        </div>
+      </div>
+
+      <!-- DASHBOARD -->
+      <div id="page-dashboard" class="page active">
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-label">Total Reported</div><div class="stat-value purple" id="stat-total">—</div><div class="stat-sub">This semester</div></div>
+          <div class="stat-card"><div class="stat-label">Currently Lost</div><div class="stat-value amber" id="stat-lost">—</div><div class="stat-sub">Awaiting match</div></div>
+          <div class="stat-card"><div class="stat-label">Found & Stored</div><div class="stat-value teal" id="stat-found">—</div><div class="stat-sub">At campus desks</div></div>
+          <div class="stat-card"><div class="stat-label">Claimed</div><div class="stat-value green" id="stat-claimed">—</div><div class="stat-sub">Successfully returned</div></div>
+        </div>
+        <div class="section-header">
+          <h2>Recent Items</h2>
+          <div class="filter-pills">
+            <span class="pill active" onclick="dashFilter('all',this)">All</span>
+            <span class="pill" onclick="dashFilter('lost',this)">Lost</span>
+            <span class="pill" onclick="dashFilter('found',this)">Found</span>
+            <span class="pill" onclick="dashFilter('claimed',this)">Claimed</span>
+          </div>
+        </div>
+        <div class="items-grid" id="dash-grid"><div class="loading">Loading items…</div></div>
+      </div>
+
+      <!-- BROWSE -->
+      <div id="page-browse" class="page">
+        <div class="section-header">
+          <h2>All Items</h2>
+          <select id="cat-filter" onchange="loadBrowse()">
+            <option value="all">All Categories</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Bag">Bags</option>
+            <option value="ID">ID / Cards</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="items-grid" id="browse-grid"><div class="loading">Loading…</div></div>
+      </div>
+
+      <!-- REPORT -->
+      <div id="page-report" class="page">
+        <div class="form-card">
+          <h2>Report an Item</h2>
+          <p class="form-sub">Fill in the details. Our system will try to find matches automatically.</p>
+          <div class="form-toggle">
+            <button class="toggle-btn active" id="btn-lost" onclick="setType('lost')">😟 I Lost It</button>
+            <button class="toggle-btn" id="btn-found" onclick="setType('found')">🤝 I Found It</button>
+          </div>
+          <input type="hidden" id="item-type" value="lost"/>
+          <div class="form-group"><label>Item Name *</label><input type="text" id="item-name" placeholder="e.g. Blue backpack, iPhone charger…"/></div>
+          <div class="form-group">
+            <label>Category *</label>
+            <select id="item-category">
+              <option>Electronics</option><option>Accessories</option>
+              <option>Bag</option><option>ID</option><option>Other</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Location *</label><input type="text" id="item-location" placeholder="e.g. Library 2nd floor, Canteen Block B…"/></div>
+          <div class="form-group"><label>Description</label><textarea id="item-desc" rows="3" placeholder="Colour, brand, unique features…"></textarea></div>
+          <div class="form-group"><label>Contact</label><input type="text" id="item-contact" placeholder="Phone or email for notifications"/></div>
+          <div id="report-error" class="error-msg" style="display:none;"></div>
+          <button class="btn-primary full-btn" onclick="submitReport()">Submit Report</button>
+          <div id="report-success" class="success-msg" style="display:none;">✅ Report submitted successfully! We'll notify you if a match is found.</div>
+        </div>
+      </div>
+
+      <!-- MY ITEMS -->
+      <div id="page-my-items" class="page">
+        <div class="section-header"><h2>My Reported Items</h2></div>
+        <div class="items-grid" id="my-items-grid"><div class="loading">Loading…</div></div>
+      </div>
+
+      <!-- ALERTS -->
+      <div id="page-alerts" class="page">
+        <div class="section-header">
+          <h2>Notifications</h2>
+          <button class="btn-outline" onclick="markAllRead()">Mark all read</button>
+        </div>
+        <div class="alerts-list" id="alerts-list"><div class="loading">Loading…</div></div>
+      </div>
+
+      <!-- ADMIN DESK -->
+      <div id="page-admin" class="page">
+        <div class="section-header"><h2>Storage Desk — Admin View</h2></div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Item</th><th>Category</th><th>Location</th><th>Reported By</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="admin-tbody"><tr><td colspan="7" style="text-align:center;color:#aaa;padding:24px;">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- USERS (admin) -->
+      <div id="page-users" class="page">
+        <div class="section-header"><h2>Registered Users</h2></div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Department</th><th>Joined</th></tr></thead>
+            <tbody id="users-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ITEM DETAIL MODAL -->
+<div id="modal-overlay" class="modal-overlay" onclick="closeModal()" style="display:none;">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
